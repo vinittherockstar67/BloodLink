@@ -2,7 +2,7 @@ from passlib.context import CryptContext
 import os
 from datetime import datetime, timedelta, timezone
 from dotenv import load_dotenv
-from jose import jwt
+from jose import jwt, JWTError
 
 load_dotenv()
 
@@ -20,6 +20,8 @@ def verify_password(password: str, hashed_password: str):
         return False
     return pwd_context.verify(password, hashed_password)
 
+# Create Access Token
+
 def create_access_token(user_id:str):
     expire = datetime.now(timezone.utc) + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
     payload={
@@ -28,3 +30,13 @@ def create_access_token(user_id:str):
     }
 
     return jwt.encode(payload,SECRET_KEY, algorithm=ALGORITHM)
+
+# Verify Access Token
+def verify_access_token(token:str):
+    try:
+        payload=jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM], options={"require_exp":True, "require_sub":True})
+
+        return payload["sub"]
+    except JWTError:
+        return None
+        
