@@ -13,7 +13,7 @@ def create_user(user: UserCreate):
         "email":user.email.strip().lower(),
         "hashed_password":hash_password(user.password),
         "is_active":True,
-        "Created_at":datetime.now(IST)
+        "created_at":datetime.now(IST)
     }
 
     result = users.insert_one(new_user)

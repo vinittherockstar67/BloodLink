@@ -1,6 +1,9 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 import os
 from dotenv import load_dotenv
+from pymongo.errors import DuplicateKeyError
+from schemas import UserCreate, UserResponse
+from crud import create_user
 
 # Initaial Point of FastAPI app
 app=FastAPI(
@@ -14,3 +17,10 @@ app=FastAPI(
 async def root():
     return {"Message": "Welcome to Blood Link API"}
 
+# User Registration
+@app.post("/signup", response_model=UserResponse, status_code=201)
+def signup(user: UserCreate):
+    try:
+        return create_user(user)
+    except DuplicateKeyError:
+        raise HTTPException(status_code=409, detail="Email Already Registred")
