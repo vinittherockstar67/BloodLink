@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, model_validator
 from datetime import datetime
 
 # USer Schema
@@ -9,6 +9,12 @@ class UserBase(BaseModel):
 class UserCreate(UserBase):
     password: str
     confirm_password: str
+
+    @model_validator(mode="after")
+    def check_password(self):
+        if self.password != self.confirm_password(self):
+            raise ValueError("Password do not Match")
+        return self
 
 class UserLogin(BaseModel):
     email: EmailStr
