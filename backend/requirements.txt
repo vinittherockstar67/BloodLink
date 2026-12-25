@@ -10,3 +10,9 @@ python-dotenv==1.0.0
 
 # Database
 pymongo
+
+# Authentication
+python-jose[cryptography]==3.3.0
+bcrypt==3.2.2
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.6
