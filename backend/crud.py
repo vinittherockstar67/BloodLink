@@ -2,9 +2,18 @@ from datetime import datetime, timezone, timedelta
 from database import users
 from auth import hash_password, verify_password
 from schemas import UserCreate
+from bson import ObjectId
 
 def get_user_by_email(email: str):
     return users.find_one({"email":email.strip().lower()})
+
+def get_user_by_id(user_id: str):
+    if not ObjectId.is_valid(user_id):
+        None
+    return users.find_one(
+        {"_id": Object(user_id)},
+        {"hashed_password":0}
+    )
 
 IST = timezone(timedelta(hours=5,minutes=30))
 def create_user(user: UserCreate):
