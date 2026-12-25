@@ -1,6 +1,6 @@
 from datetime import datetime, timezone, timedelta
 from database import users
-from auth import hash_password
+from auth import hash_password, verify_password
 from schemas import UserCreate
 
 def get_user_by_email(email: str):
@@ -25,3 +25,21 @@ def create_user(user: UserCreate):
         "is_active": new_user["is_active"],
         "created_at": new_user["created_at"]
     }
+
+dummy_hash=hash_password("unused-login-password")
+
+# Verify User Credentails
+
+def authenticate_user(email:str, password:str):
+    user=get_user_by_email(email)
+
+    if not user:
+        verify_password(password, dummy_hash)
+        return None
+    if not verify_password(password, user["hashed_password"]):
+        return None
+    
+    if not user["is_active"]:
+        return None
+    
+    return user
