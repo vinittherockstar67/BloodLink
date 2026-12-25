@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 app=FastAPI(
     title=os.getenv("APP_NAME", "Blood Link"),
     description="API for Blood link Application",
-    Version=os.getenv("APP_VERSION", "1.0.0")
+    version=os.getenv("APP_VERSION", "1.0.0")
 )
 
 # Root Endpoint

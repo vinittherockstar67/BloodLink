@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr, model_validator
+from pydantic import BaseModel, EmailStr, Field, root_validator
 from datetime import datetime
 
 # USer Schema
@@ -7,14 +7,21 @@ class UserBase(BaseModel):
     email: EmailStr
 
 class UserCreate(UserBase):
-    password: str
+    password: str = Field(min_length=15)
     confirm_password: str
 
-    @model_validator(mode="after")
-    def check_password(self):
-        if self.password != self.confirm_password(self):
+    @root_validator(skip_on_failure=True)
+    def check_password(cls, values):
+        password=values["password"]
+        confirm_password=values["confirm_password"]
+
+        if len(password.encode("utf-8"))> 72:
+            raise ValueError("Password Cannot Exceed 72 Bytes")
+
+        if password != confirm_password:
             raise ValueError("Password do not Match")
-        return self
+        
+        return values
 
 class UserLogin(BaseModel):
     email: EmailStr
