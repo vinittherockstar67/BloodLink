@@ -3,8 +3,8 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 import os
 from dotenv import load_dotenv
 from pymongo.errors import DuplicateKeyError
-from schemas import UserCreate, UserResponse, UserLogin, Token
-from crud import create_user, authenticate_user, get_user_by_id
+from schemas import UserCreate, UserResponse, UserLogin, Token, UserUpdate
+from crud import create_user, authenticate_user, get_user_by_id, update_profile
 from auth import create_access_token, verify_access_token
 
 # Initaial Point of FastAPI app
@@ -61,7 +61,16 @@ def get_current_user(credentials:HTTPAuthorizationCredentials = Depends(security
     user["id"]=str(user.pop("_id"))
     return user
 
-# USer Profile
+# User Profile
 @app.get("/users/me", response_model=UserResponse)
 def get_profile(user=Depends(get_current_user)):
     return user
+
+# Update User Profile
+@app.patch("/users/me", response_model=UserResponse)
+def edit_profile(data: UserUpdate, user=Depends(get_current_user)):
+    updated_user=update_profile(user["id"],data.full_name)
+
+    if not updated_user:
+        raise HTTPException(404, "User not Found")
+    return updated_user
