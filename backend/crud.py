@@ -3,7 +3,7 @@ from database import users, revoked_tokens, donors
 from auth import hash_password, verify_password
 from schemas import UserCreate, DonorCreate
 from bson import ObjectId
-from pymongo import ReturnDocument
+from pymongo import ReturnDocument, ReturnDocument
 from fastapi.encoders import jsonable_encoder
 
 def get_user_by_email(email: str):
@@ -121,6 +121,20 @@ def get_donor_by_user_id(user_id: str):
     if not donor:
         return None
     
+    donor["id"]=str(donor.pop("_id"))
+    donor["user_id"]=str(donor["user_id"])
+    return donor
+
+# Update Donor Availability
+def update_donor_availability(user_id: str, is_available: bool):
+    donor=donors.find_one_and_update(
+        {"user_id":ObjectId(user_id)},
+        {"$set":{"is_available":is_available}},
+        return_document=ReturnDocument.AFTER
+    )
+
+    if not donor:
+        return None
     donor["id"]=str(donor.pop("_id"))
     donor["user_id"]=str(donor["user_id"])
     return donor

@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr, Field, root_validator, validator
+from pydantic import BaseModel, EmailStr, Field, root_validator, validator, StrictBool
 from datetime import datetime, date
 from enums import BloodGroup, Gender
 from locations import locations
@@ -106,3 +106,9 @@ class DonorResponse(DonorCreate):
 class Config:
     anystr_strip_whitespace=True
     extra="forbid"
+
+class DonorAvailability(BaseModel):
+    is_available: StrictBool
+
+    class Config:
+        extra="forbid"
