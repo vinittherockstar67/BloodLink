@@ -14,3 +14,17 @@ users.create_index("email", unique=True)
 revoked_tokens=db['revoked_tokens']
 revoked_tokens.create_index("jti",unique=True)
 revoked_tokens.create_index("expires_at",expireAfterSeconds=0)
+
+# Donors Collection
+donors=db['donors']
+
+# Prevent Duplicate Donor Registrations
+donors.create_index("user_id", unique=True)
+
+# Search donors by blood Group and Location
+donors.create_index([
+    ("blood_group",1),
+    ("state",1),
+    ("district",1),
+    ("is_available",1)
+])
