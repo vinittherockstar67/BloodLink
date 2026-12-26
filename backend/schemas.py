@@ -33,6 +33,25 @@ class UserUpdate(BaseModel):
         anystr_strip_whitespace = True
         extra="forbid"
 
+class ChangePassword(BaseModel):
+    current_password: str=Field(min_length=1)
+    new_password: str=Field(min_length=15)
+    confirm_password:str
+    
+    @root_validator(skip_on_failure=True)
+    def check_passwords(cls, values):
+        current=values["current_password"]
+        new=values["new_password"]
+        confirm=values["confirm_password"]
+
+        if len(new.encode("utf-8"))>72:
+            raise ValueError("Password Cannot Exceed 72 Bytes")
+        if current==new:
+            raise ValueError("New Password must be Different.")
+        if new!=confirm:
+            raise ValueError("Passwords don not Match")
+        return values
+
 class UserResponse(UserBase):
     id: str
     is_active: bool
