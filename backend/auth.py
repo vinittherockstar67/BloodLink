@@ -3,6 +3,7 @@ import os
 from datetime import datetime, timedelta, timezone
 from dotenv import load_dotenv
 from jose import jwt, JWTError
+from uuid import uuid4
 
 load_dotenv()
 
@@ -26,7 +27,8 @@ def create_access_token(user_id:str):
     expire = datetime.now(timezone.utc) + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
     payload={
         "sub":user_id,
-        "exp":expire
+        "exp":expire,
+        "jti":str(uuid4())
     }
 
     return jwt.encode(payload,SECRET_KEY, algorithm=ALGORITHM)
