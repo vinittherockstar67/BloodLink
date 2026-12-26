@@ -1,5 +1,7 @@
-from pydantic import BaseModel, EmailStr, Field, root_validator
-from datetime import datetime
+from pydantic import BaseModel, EmailStr, Field, root_validator, validator
+from datetime import datetime, date
+from enums import BloodGroup, Gender
+from locations import locations
 
 # USer Schema
 class UserBase(BaseModel):
@@ -61,3 +63,41 @@ class UserResponse(UserBase):
 class Token(BaseModel):
     access_token: str
     token_type: str
+
+class DonorCreate(BaseModel):
+    blood_group: BloodGroup
+    gender:Gender
+    date_of_birth:date
+    phone: str=Field(regex=r"^[6-9][0-9]{9}$")
+    state:str
+    district:str
+    last_donation_date: date | None = None
+    is_availble: bool = True
+
+    @validator("date_of_birth")
+    def validate_dob(cls, value):
+        if value >= date.today():
+            raise valueError("Invalid date of birth")
+        return value
+    @root_validator(skip_on_failure=True)
+    def validate_donor(cls, values):
+        state=values["state"]
+        district=values["district"]
+        donation_date=values["last_donation_date"]
+
+        if state not in locations:
+            raise ValueError("Invalid State")
+        
+        if district not in locations[state]:
+            raise ValueError("Invalid District from the Selcted State")
+        
+        if donation_date:
+            if donation_data>date.today():
+                raise ValueError("Donation Date Cannot be in Future")
+            if donation_date <=values["date_of_birth"]:
+                raise ValueError("Invalid Donation Date")
+        return values
+
+class Config:
+    anystr_strip_whitespace=True
+    extra="forbid"
