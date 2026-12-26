@@ -1,5 +1,5 @@
 from datetime import datetime, timezone, timedelta
-from database import users
+from database import users, revoked_tokens
 from auth import hash_password, verify_password
 from schemas import UserCreate
 from bson import ObjectId
@@ -85,3 +85,15 @@ def change_password(user_id: str, current_password: str, new_password: str):
     })
 
     return result.modified_count == 1
+
+# store the token ID after Logout
+def revoke_token(jti: str, expires_at:datetime):
+    revoked_tokens.update_one(
+        {"jti":jti},
+        {"$setOnInsert":{"expires-at":expires_at}},
+        upsert=True
+    )
+
+# Check Weather Tokens has been Revoked
+def is_token_revoked(jti: str):
+    return revoked_tokens.find_one({"jti":jti}) is not None
