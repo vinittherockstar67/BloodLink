@@ -65,3 +65,23 @@ def update_profile(user_id: str, full_name: str):
     if user:
         user["id"]=str(user.pop("_id"))
     return user
+
+# Change the User Password
+def change_password(user_id: str, current_password: str, new_password: str):
+    user=users.find_one({"_id":ObjectId(user_id), "is_active":True})
+
+    if not user:
+        return False
+    if not verify_password(current_password, user["hashed_password"]):
+        return False
+    
+    result=users.update_one({
+        "_id":user["_id"],
+        "hashed_password":user["hashed_password"],
+        "is_active":True
+    },
+    {
+        "$set":{"hashed_password":hash_password(new_password)}
+    })
+
+    return result.modified_count == 1
