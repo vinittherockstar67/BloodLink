@@ -64,6 +64,12 @@ class Token(BaseModel):
     access_token: str
     token_type: str
 
+def calculate_age(dob: date, on_date:date):
+    age=on_date.year - dob.year
+    if (on_date.month, on_date.day)<(dob.month, dob.day):
+        age-=1
+    return age
+
 class DonorCreate(BaseModel):
     blood_group: BloodGroup
     gender:Gender
@@ -96,6 +102,21 @@ class DonorCreate(BaseModel):
                 raise ValueError("Donation Date Cannot be in Future")
             if donation_date <=values["date_of_birth"]:
                 raise ValueError("Invalid Donation Date")
+        return values
+
+class DonorRegistartion(DonorCreate):
+    @root_validator(skip_on_failure=True)
+    def validate_age(cls, values):
+        dob=values["date_of_birth"]
+        donation_date=values["last_donation_date"]
+        age=calculate_age(dob, date.today())
+
+        if age<18 or age>65:
+            raise ValueError("Donor age must be between 18 and 65 Years")
+        
+        if donation_date and calculate_age(dob, donation_date)<18:
+            raise ValueError("Invalid last donation date for donor age")
+        
         return values
 
 class DonorResponse(DonorCreate):

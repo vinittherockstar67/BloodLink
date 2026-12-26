@@ -3,7 +3,7 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 import os
 from dotenv import load_dotenv
 from pymongo.errors import DuplicateKeyError
-from schemas import UserCreate, UserResponse, UserLogin, Token, UserUpdate, ChangePassword, DonorCreate, DonorResponse, DonorAvailability, DonorUpdate
+from schemas import UserCreate, UserResponse, UserLogin, Token, UserUpdate, ChangePassword, DonorCreate, DonorResponse, DonorAvailability, DonorUpdate, DonorRegistartion
 from crud import create_user, authenticate_user, get_user_by_id, update_profile, change_password, revoke_token, is_token_revoked, create_donor, get_donor_by_user_id, update_donor_availability, update_donor_profile
 from auth import create_access_token, verify_access_token
 from datetime import datetime, timezone
@@ -123,7 +123,7 @@ def get_districts(state:str):
 
 # Donor Registration
 @app.post("/donors", response_model=DonorResponse, status_code=201)
-def register_donor(data: DonorCreate, user=Depends(get_current_user)):
+def register_donor(data: DonorRegistartion, user=Depends(get_current_user)):
     try:
         return create_donor(user["id"],data)
     
