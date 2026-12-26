@@ -23,12 +23,13 @@ def verify_password(password: str, hashed_password: str):
 
 # Create Access Token
 
-def create_access_token(user_id:str):
+def create_access_token(user_id:str, token_version:int):
     expire = datetime.now(timezone.utc) + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
     payload={
         "sub":user_id,
         "exp":expire,
-        "jti":str(uuid4())
+        "jti":str(uuid4()),
+        "token_version":token_version
     }
 
     return jwt.encode(payload,SECRET_KEY, algorithm=ALGORITHM)

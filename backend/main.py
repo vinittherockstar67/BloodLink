@@ -38,7 +38,7 @@ def login(user: UserLogin):
     if not account:
         raise HTTPException(status_code=401, detail="Invalid Email or Password")
     
-    token=create_access_token(str(account["_id"]))
+    token=create_access_token(str(account["_id"]), account.get("token_version",0))
     return {
         "access_token":token,
         "token_type":"bearer"
@@ -63,7 +63,11 @@ def get_current_user(payload=Depends(get_token_data)):
     if not user or not user["is_active"]:
         raise HTTPException(401, "Please Login Again")
     
+    if payload.get("token_version")!= user.get("token_version",0):
+        raise HTTPException(401, "Password Changed, Please Login Again")
+    
     user["id"]=str(user.pop("_id"))
+    
     return user
 
 # User Profile

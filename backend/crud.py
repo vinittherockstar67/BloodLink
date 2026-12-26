@@ -19,6 +19,7 @@ def get_user_by_id(user_id: str):
 IST = timezone(timedelta(hours=5,minutes=30))
 def create_user(user: UserCreate):
     new_user={
+        "token_version":0,
         "full_name":user.full_name.strip(),
         "email":user.email.strip().lower(),
         "hashed_password":hash_password(user.password),
@@ -81,7 +82,8 @@ def change_password(user_id: str, current_password: str, new_password: str):
         "is_active":True
     },
     {
-        "$set":{"hashed_password":hash_password(new_password)}
+        "$set":{"hashed_password":hash_password(new_password)},
+        "$inc":{"token_version":1}
     })
 
     return result.modified_count == 1
