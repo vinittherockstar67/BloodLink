@@ -3,8 +3,8 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 import os
 from dotenv import load_dotenv
 from pymongo.errors import DuplicateKeyError
-from schemas import UserCreate, UserResponse, UserLogin, Token, UserUpdate, ChangePassword, DonorCreate, DonorResponse, DonorAvailability, DonorUpdate, DonorRegistartion, calculate_age, DonorSearchResponse, BloodRequestCreate, BloodRequestResponse
-from crud import create_user, authenticate_user, get_user_by_id, update_profile, change_password, revoke_token, is_token_revoked, create_donor, get_donor_by_user_id, update_donor_availability, update_donor_profile, search_donors, delete_donor, create_blood_request
+from schemas import UserCreate, UserResponse, UserLogin, Token, UserUpdate, ChangePassword, DonorCreate, DonorResponse, DonorAvailability, DonorUpdate, DonorRegistartion, calculate_age, DonorSearchResponse, BloodRequestCreate, BloodRequestResponse, BloodRequestSummary
+from crud import create_user, authenticate_user, get_user_by_id, update_profile, change_password, revoke_token, is_token_revoked, create_donor, get_donor_by_user_id, update_donor_availability, update_donor_profile, search_donors, delete_donor, create_blood_request, get_active_requests, get_my_requests, get_request_by_id
 from auth import create_access_token, verify_access_token
 from datetime import datetime, timezone, date
 from locations import locations
@@ -228,3 +228,30 @@ def remove_donor(user=Depends(get_current_user)):
 @app.post("/blood-requests", response_model=BloodRequestResponse, status_code=201)
 def request_blood(data: BloodRequestCreate, user=Depends(get_current_user)):
     return create_blood_request(user["id"], data)
+
+# Get active Blood Requests
+@app.get("/blood-requests",response_model=list[BloodRequestSummary])
+def list_blood_requests(
+    page:int=Query(1,ge=1),
+    limit:int=Query(10, ge=1, le=50),
+    user=Depends(get_current_user)):
+
+    return get_active_requests(page, limit)
+
+# get User Blood Requests
+@app.get("/blood-requests/me", response_model=list[BloodRequestResponse])
+def my_blood_requests(
+    page:int=Query(1, ge=1),
+    limit:int=Query(10, ge=1, le=50),
+    user=Depends(get_current_user)):
+    
+    return get_my_requests(user["id"], page, limit)
+
+# get Individual Blood Request
+@app.get("/blood-requests/{request_id}", response_model=BloodRequestResponse)
+def view_blood_request(request_id:str, user=Depends(get_current_user)):
+    request=get_request_by_id(request_id,user["id"])
+
+    if not request:
+        raise HTTPException(404, "Blood Request not Found")
+    return request

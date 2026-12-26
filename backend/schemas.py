@@ -204,3 +204,14 @@ class BloodRequestResponse(BloodRequestBase):
     user_id: str
     status: RequestStatus
     created_at: datetime
+
+class BloodRequestSummary(BaseModel):
+    id:str
+    blood_group: BloodGroup
+    units_required: int
+    hospital_name: str
+    state: str
+    district: str
+    required_date: date
+    urgency: Urgency
+    status: RequestStatus

@@ -233,3 +233,43 @@ def create_blood_request(user_id: str, data:BloodRequestCreate):
     request.pop("_id", None)
 
     return request
+
+# Convert MongoDB ID into Strings
+def format_blood_request(request):
+    request["id"]=str(request.pop("_id"))
+
+    if "user_id" in request:
+        request["user_id"]=str(request["user_id"])
+    
+    return request
+
+# get active blood Requests
+def get_active_requests(page:int, limit:int):
+    today=datetime.now(IST).date().isoformat()
+    query={"status":RequestStatus.ACTIVE.value,"required_date":{"$gte":today}}
+    requests=blood_requests.find(query,  {"patient_name":0, "phone":0, "user_id":0})
+    requests=requests.sort("_id",-1)
+    requests=requests.skip((page-1)*limit).limit(limit)
+    return [format_blood_request(request) for request in requests]
+
+# get User Blood Requests
+def get_my_requests(user_id: str, page:int, limit:int):
+    requests=blood_requests.find({
+        "user_id":ObjectId(user_id)
+    })
+
+    requests=requests.sort("_id", -1)
+    requests=requests.skip((page-1)*limit).limit(limit)
+    
+    return [format_blood_request(request) for request in requests]
+
+# get individual Blood Request
+def get_request_by_id(request_id: str, user_id: str):
+    if not ObjectId.is_valid(request_id):
+        return None
+    request=blood_requests.find_one({"_id":ObjectId(request_id),
+    "user_id":ObjectId(user_id)})
+
+    if not request:
+        return None
+    return format_blood_request(request)
