@@ -1,10 +1,11 @@
 from datetime import datetime, timezone, timedelta, date
-from database import users, revoked_tokens, donors
+from database import users, revoked_tokens, donors, blood_requests
 from auth import hash_password, verify_password
-from schemas import UserCreate, DonorCreate, calculate_age
+from schemas import UserCreate, DonorCreate, calculate_age, BloodRequestCreate
 from bson import ObjectId
 from pymongo import ReturnDocument, ReturnDocument
 from fastapi.encoders import jsonable_encoder
+from enums import RequestStatus
 
 def get_user_by_email(email: str):
     return users.find_one({"email":email.strip().lower()})
@@ -218,3 +219,17 @@ def delete_donor(user_id: str):
         "user_id":ObjectId(user_id)
     })
     return result.deleted_count == 1
+
+# Create Blood Request
+def create_blood_request(user_id: str, data:BloodRequestCreate):
+    request=jsonable_encoder(data)
+    request["user_id"]=ObjectId(user_id)
+    request["status"]=RequestStatus.ACTIVE.value
+    request["created_at"]=datetime.now(IST)
+
+    result=blood_requests.insert_one(request)
+    request["id"]=str(result.inserted_id)
+    request["user_id"]=user_id
+    request.pop("_id", None)
+
+    return request
