@@ -7,6 +7,7 @@ from schemas import UserCreate, UserResponse, UserLogin, Token, UserUpdate, Chan
 from crud import create_user, authenticate_user, get_user_by_id, update_profile, change_password, revoke_token,is_token_revoked
 from auth import create_access_token, verify_access_token
 from datetime import datetime, timezone
+from locations import locations
 
 # Initaial Point of FastAPI app
 app=FastAPI(
@@ -103,3 +104,18 @@ def logout(payload=Depends(get_token_data)):
 
     revoke_token(payload["jti"], expires_at)
     return {"Message":"Logged out Successfully."}
+
+# Get all States
+@app.get("/states", response_model=list[str])
+def get_states():
+    return sorted(locations)
+
+# Get all Districts by State
+@app.get("/districts/{state}", response_model=list[str])
+def get_districts(state:str):
+    districts=locations.get(state.strip())
+
+    if districts is None:
+        raise HTTPException(404, "State not Found")
+    
+    return sorted(districts)
