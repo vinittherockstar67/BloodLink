@@ -4,8 +4,9 @@ import os
 from dotenv import load_dotenv
 from pymongo.errors import DuplicateKeyError
 from schemas import UserCreate, UserResponse, UserLogin, Token, UserUpdate, ChangePassword
-from crud import create_user, authenticate_user, get_user_by_id, update_profile, change_password
+from crud import create_user, authenticate_user, get_user_by_id, update_profile, change_password, revoke_token,is_token_revoked
 from auth import create_access_token, verify_access_token
+from datetime import datetime, timezone
 
 # Initaial Point of FastAPI app
 app=FastAPI(
@@ -43,20 +44,24 @@ def login(user: UserLogin):
         "token_type":"bearer"
     }
 
-# Get the status of Logged In User
-def get_current_user(credentials:HTTPAuthorizationCredentials = Depends(security)):
-    error=HTTPException(status_code=401, detail="Please Login Again", headers={"WWW-Authenticate":"Bearer"})
+# Check Weather the access token is Valid
+def get_token_data(credentials:HTTPAuthorizationCredentials=Depends(security)):
+    error=HTTPException(status_code=401,detail="Please Login Again", headers={"WWW-Authenticate":"Bearer"})
+
     if not credentials:
         raise error
-    
-    user_id=verify_access_token(credentials.credentials)
+    payload=verify_access_token(credentials.credentials)
 
-    if not user_id:
+    if not payload or is_token_revoked(payload["jti"]):
         raise error
-    
-    user = get_user_by_id(user_id)
+    return payload
+
+# Get the status of Logged In User
+def get_current_user(payload=Depends(get_token_data)):
+    user=get_user_by_id(payload["sub"])
+
     if not user or not user["is_active"]:
-        raise error
+        raise HTTPException(401, "Please Login Again")
     
     user["id"]=str(user.pop("_id"))
     return user
@@ -86,3 +91,11 @@ def update_password(data:ChangePassword, user=Depends(get_current_user)):
         raise HTTPException(400, "Unable to Chnage Password, Check your Current Password.")
     
     return {"message":"Password Changed Succesfully"}
+
+# User Logout
+@app.post("/logout")
+def logout(payload=Depends(get_token_data)):
+    expires_at=datetime.fromtimestamp(payload["exp"], timezone.utc)
+
+    revoke_token(payload["jti"], expires_at)
+    return {"Message":"Logged out Successfully."}
