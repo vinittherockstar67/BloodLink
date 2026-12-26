@@ -1,6 +1,6 @@
 from pydantic import BaseModel, EmailStr, Field, root_validator, validator, StrictBool
 from datetime import datetime, date
-from enums import BloodGroup, Gender
+from enums import BloodGroup, Gender, Urgency, RequestStatus
 from locations import locations
 
 # USer Schema
@@ -160,3 +160,47 @@ class DonorSearchResponse(BaseModel):
     phone: str
     state: str
     district: str
+
+class BloodRequestBase(BaseModel):
+    patient_name: str = Field(min_length=2, max_length=100)
+    blood_group: BloodGroup
+    units_required: int = Field(gt=0)
+    hospital_name: str = Field(min_length=3, max_length=150)
+    phone: str = Field(regex=r"^[6-9][0-9]{9}$")
+    state: str
+    district: str
+    required_date: date
+    urgency: Urgency
+
+    class Config:
+        anystr_strip_whitespace = True
+        extra = "forbid"
+
+
+class BloodRequestCreate(BloodRequestBase):
+
+    @validator("required_date")
+    def validate_required_date(cls, value):
+        if value < date.today():
+            raise ValueError("Required date cannot be in the past")
+        return value
+
+    @root_validator(skip_on_failure=True)
+    def validate_location(cls, values):
+        state = values["state"]
+        district = values["district"]
+
+        if state not in locations:
+            raise ValueError("Invalid state")
+
+        if district not in locations[state]:
+            raise ValueError("Invalid district for selected state")
+
+        return values
+
+
+class BloodRequestResponse(BloodRequestBase):
+    id: str
+    user_id: str
+    status: RequestStatus
+    created_at: datetime

@@ -28,3 +28,15 @@ donors.create_index([
     ("district",1),
     ("is_available",1)
 ])
+
+# Blood requests collection
+blood_requests = db["blood_requests"]
+
+blood_requests.create_index("user_id")
+
+blood_requests.create_index([
+    ("status", 1),
+    ("blood_group", 1),
+    ("state", 1),
+    ("district", 1)
+])

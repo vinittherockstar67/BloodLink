@@ -14,3 +14,13 @@ class Gender(str, Enum):
     MALE="Male"
     FEMALE="Female"
     OTHER="Other"
+
+class Urgency(str, Enum):
+    NORMAL="Normal"
+    URGENT="Urgent"
+    CRITICAL="Critical"
+
+class RequestStatus(str, Enum):
+    ACTIVE="Active"
+    FULFILLED="Fulfilled"
+    CANCELLED="Cancelled"
