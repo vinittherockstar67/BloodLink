@@ -138,3 +138,19 @@ def update_donor_availability(user_id: str, is_available: bool):
     donor["id"]=str(donor.pop("_id"))
     donor["user_id"]=str(donor["user_id"])
     return donor
+
+# Update Donor Profile
+def update_donor_profile(user_id: str, changes:dict):
+    donor=donors.find_one_and_update(
+        {"user_id":ObjectId(user_id)},
+        {"$set":jsonable_encoder(changes)},
+        return_document=ReturnDocument.AFTER
+    )
+
+    if not donor:
+        return None
+    
+    donor["id"]=str(donor.pop("_id"))
+    donor["user_id"]=str(donor["user_id"])
+
+    return donor

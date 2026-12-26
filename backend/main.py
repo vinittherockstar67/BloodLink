@@ -3,11 +3,12 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 import os
 from dotenv import load_dotenv
 from pymongo.errors import DuplicateKeyError
-from schemas import UserCreate, UserResponse, UserLogin, Token, UserUpdate, ChangePassword, DonorCreate, DonorResponse, DonorAvailability
-from crud import create_user, authenticate_user, get_user_by_id, update_profile, change_password, revoke_token, is_token_revoked, create_donor, get_donor_by_user_id, update_donor_availability
+from schemas import UserCreate, UserResponse, UserLogin, Token, UserUpdate, ChangePassword, DonorCreate, DonorResponse, DonorAvailability, DonorUpdate
+from crud import create_user, authenticate_user, get_user_by_id, update_profile, change_password, revoke_token, is_token_revoked, create_donor, get_donor_by_user_id, update_donor_availability, update_donor_profile
 from auth import create_access_token, verify_access_token
 from datetime import datetime, timezone
 from locations import locations
+from pydantic import ValidationError
 
 # Initaial Point of FastAPI app
 app=FastAPI(
@@ -146,3 +147,31 @@ def change_availability(data: DonorAvailability, user=Depends(get_current_user))
     if not donor:
         raise HTTPException(404, "Donor Profile not Found")
     return donor
+
+# Update Donor Profile
+@app.patch("/donors/me", response_model=DonorResponse)
+def edit_donor_profile(data: DonorUpdate, user=Depends(get_current_user)):
+    donor=get_donor_by_user_id(user["id"])
+
+    if not donor: 
+        raise HTTPException(404, "Donor Profile not Found")
+    changes=data.dict(exclude_unset=True)
+    profile={
+        field: donor[field]
+        for field in DonorCreate.__fields__
+        if field in donor
+    }
+    
+    profile.update(changes)
+
+    try:
+        DonorCreate(**profile)
+    except ValidationError as error:
+        raise HTTPException(422,detail=error.errors())
+    
+    updated_donor=update_donor_profile(user["id"], changes)
+
+    if not updated_donor:
+        raise HTTPException(404, "Donor Profile not Found")
+    
+    return updated_donor

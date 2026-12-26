@@ -112,3 +112,23 @@ class DonorAvailability(BaseModel):
 
     class Config:
         extra="forbid"
+
+class DonorUpdate(BaseModel):
+    phone: str | None = Field(default=None, regex=r"^[6-9][0-9]{9}$")
+    state: str | None = None
+    district: str | None = None
+    last_donation_date: date | None = None
+
+    @root_validator(pre=True)
+    def validate_update(cls, values):
+        if not values:
+            raise ValueError("Provide at least one Field to Update")
+        
+        for field in ("phone", "state", "district"):
+            if field in values and values[field] is None:
+                raise ValueError(f"{field} Cannot be Null")
+            return values
+        
+        class Config:
+            anystr_strip_whitespace=True
+            extra="forbid"
