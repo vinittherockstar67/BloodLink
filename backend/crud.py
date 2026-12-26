@@ -3,6 +3,7 @@ from database import users
 from auth import hash_password, verify_password
 from schemas import UserCreate
 from bson import ObjectId
+from pymongo import ReturnDocument
 
 def get_user_by_email(email: str):
     return users.find_one({"email":email.strip().lower()})
@@ -51,4 +52,16 @@ def authenticate_user(email:str, password:str):
     if not user["is_active"]:
         return None
     
+    return user
+
+# Update User Full Name
+def update_profile(user_id: str, full_name: str):
+    user=users.find_one_and_update(
+        {"_id":ObjectId(user_id), "is_active":True},
+        {"$set":{"full_name":full_name}},
+        projection={"hashed_password":0},
+        return_document=ReturnDocument.AFTER
+    )
+    if user:
+        user["id"]=str(user.pop("_id"))
     return user
