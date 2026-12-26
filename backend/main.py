@@ -4,7 +4,7 @@ import os
 from dotenv import load_dotenv
 from pymongo.errors import DuplicateKeyError
 from schemas import UserCreate, UserResponse, UserLogin, Token, UserUpdate, ChangePassword, DonorCreate, DonorResponse
-from crud import create_user, authenticate_user, get_user_by_id, update_profile, change_password, revoke_token, is_token_revoked, create_donor
+from crud import create_user, authenticate_user, get_user_by_id, update_profile, change_password, revoke_token, is_token_revoked, create_donor, get_donor_by_user_id
 from auth import create_access_token, verify_access_token
 from datetime import datetime, timezone
 from locations import locations
@@ -128,3 +128,12 @@ def register_donor(data: DonorCreate, user=Depends(get_current_user)):
     
     except DuplicateKeyError:
         raise HTTPException(status_code=409, detail="You are already Registrated as a Donor")
+
+# Get Donor Profile
+@app.get("/donors/me", response_model=DonorResponse)
+def get_donor_profile(user=Depends(get_current_user)):
+    donor=get_donor_by_user_id(user["id"])
+
+    if not donor:
+        raise HTTPException(404, "Donor Profile not Found")
+    return donor

@@ -113,3 +113,14 @@ def create_donor(user_id: str, data: DonorCreate):
     donor["user_id"]=user_id
     donor.pop("_id", None)
     return donor
+
+# get Donor Profile
+def get_donor_by_user_id(user_id: str):
+    donor =donors.find_one({"user_id":ObjectId(user_id)})
+
+    if not donor:
+        return None
+    
+    donor["id"]=str(donor.pop("_id"))
+    donor["user_id"]=str(donor["user_id"])
+    return donor
