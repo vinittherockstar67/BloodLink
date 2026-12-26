@@ -1,7 +1,7 @@
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone, timedelta, date
 from database import users, revoked_tokens, donors
 from auth import hash_password, verify_password
-from schemas import UserCreate, DonorCreate
+from schemas import UserCreate, DonorCreate, calculate_age
 from bson import ObjectId
 from pymongo import ReturnDocument, ReturnDocument
 from fastapi.encoders import jsonable_encoder
@@ -154,3 +154,59 @@ def update_donor_profile(user_id: str, changes:dict):
     donor["user_id"]=str(donor["user_id"])
 
     return donor
+
+# Search available donors
+def search_donors(blood_group, state, district, page, limit):
+    query = {"is_available": True}
+
+    if blood_group:
+        query["blood_group"] = blood_group
+
+    if state:
+        query["state"] = state
+
+    if district:
+        query["district"] = district
+
+    results = []
+    skip = (page - 1) * limit
+    today = date.today()
+
+    for donor in donors.find(query).sort("_id", 1):
+        try:
+            dob = date.fromisoformat(donor["date_of_birth"])
+        except (KeyError, ValueError, TypeError):
+            continue
+
+        age = calculate_age(dob, today)
+
+        if age < 18 or age > 65:
+            continue
+
+        if age > 60 and not donor.get("last_donation_date"):
+            continue
+
+        user = users.find_one(
+            {"_id": donor["user_id"], "is_active": True},
+            {"full_name": 1}
+        )
+
+        if not user:
+            continue
+
+        if skip:
+            skip -= 1
+            continue
+
+        results.append({
+            "full_name": user["full_name"],
+            "blood_group": donor["blood_group"],
+            "phone": donor["phone"],
+            "state": donor["state"],
+            "district": donor["district"]
+        })
+
+        if len(results) == limit:
+            break
+
+    return results

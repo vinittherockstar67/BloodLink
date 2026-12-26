@@ -153,3 +153,10 @@ class DonorUpdate(BaseModel):
         class Config:
             anystr_strip_whitespace=True
             extra="forbid"
+
+class DonorSearchResponse(BaseModel):
+    full_name: str
+    blood_group: BloodGroup
+    phone: str
+    state: str
+    district: str

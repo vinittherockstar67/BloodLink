@@ -1,14 +1,15 @@
-from fastapi import FastAPI, HTTPException, Depends
+from fastapi import FastAPI, HTTPException, Depends, Query
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 import os
 from dotenv import load_dotenv
 from pymongo.errors import DuplicateKeyError
-from schemas import UserCreate, UserResponse, UserLogin, Token, UserUpdate, ChangePassword, DonorCreate, DonorResponse, DonorAvailability, DonorUpdate, DonorRegistartion, calculate_age
-from crud import create_user, authenticate_user, get_user_by_id, update_profile, change_password, revoke_token, is_token_revoked, create_donor, get_donor_by_user_id, update_donor_availability, update_donor_profile
+from schemas import UserCreate, UserResponse, UserLogin, Token, UserUpdate, ChangePassword, DonorCreate, DonorResponse, DonorAvailability, DonorUpdate, DonorRegistartion, calculate_age, DonorSearchResponse
+from crud import create_user, authenticate_user, get_user_by_id, update_profile, change_password, revoke_token, is_token_revoked, create_donor, get_donor_by_user_id, update_donor_availability, update_donor_profile, search_donors
 from auth import create_access_token, verify_access_token
 from datetime import datetime, timezone, date
 from locations import locations
 from pydantic import ValidationError
+from enums import BloodGroup
 
 # Initaial Point of FastAPI app
 app=FastAPI(
@@ -185,3 +186,30 @@ def edit_donor_profile(data: DonorUpdate, user=Depends(get_current_user)):
         raise HTTPException(404, "Donor Profile not Found")
     
     return updated_donor
+
+# Search available donors
+@app.get("/donors", response_model=list[DonorSearchResponse])
+def find_donors(
+    blood_group: BloodGroup | None = None,
+    state: str | None = None,
+    district: str | None = None,
+    page: int = Query(1, ge=1),
+    limit: int = Query(10, ge=1, le=50),
+    user=Depends(get_current_user)
+):
+    if state and state not in locations:
+        raise HTTPException(400, "Invalid state")
+
+    if district and not state:
+        raise HTTPException(400, "Please select a state")
+
+    if district and district not in locations[state]:
+        raise HTTPException(400, "Invalid district")
+
+    return search_donors(
+        blood_group,
+        state,
+        district,
+        page,
+        limit
+    )
