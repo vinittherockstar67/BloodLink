@@ -9,9 +9,9 @@ def get_user_by_email(email: str):
 
 def get_user_by_id(user_id: str):
     if not ObjectId.is_valid(user_id):
-        None
+        return None
     return users.find_one(
-        {"_id": Object(user_id)},
+        {"_id": ObjectId(user_id)},
         {"hashed_password":0}
     )
 
