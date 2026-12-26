@@ -3,8 +3,8 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 import os
 from dotenv import load_dotenv
 from pymongo.errors import DuplicateKeyError
-from schemas import UserCreate, UserResponse, UserLogin, Token, UserUpdate
-from crud import create_user, authenticate_user, get_user_by_id, update_profile
+from schemas import UserCreate, UserResponse, UserLogin, Token, UserUpdate, ChangePassword
+from crud import create_user, authenticate_user, get_user_by_id, update_profile, change_password
 from auth import create_access_token, verify_access_token
 
 # Initaial Point of FastAPI app
@@ -74,3 +74,15 @@ def edit_profile(data: UserUpdate, user=Depends(get_current_user)):
     if not updated_user:
         raise HTTPException(404, "User not Found")
     return updated_user
+
+# Change User Password
+@app.patch("/users/me/password")
+def update_password(data:ChangePassword, user=Depends(get_current_user)):
+    updated=change_password(user["id"],
+    data.current_password,
+    data.new_password)
+    
+    if not updated:
+        raise HTTPException(400, "Unable to Chnage Password, Check your Current Password.")
+    
+    return {"message":"Password Changed Succesfully"}
