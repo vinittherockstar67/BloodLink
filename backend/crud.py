@@ -1,9 +1,10 @@
 from datetime import datetime, timezone, timedelta
-from database import users, revoked_tokens
+from database import users, revoked_tokens, donors
 from auth import hash_password, verify_password
-from schemas import UserCreate
+from schemas import UserCreate, DonorCreate
 from bson import ObjectId
 from pymongo import ReturnDocument
+from fastapi.encoders import jsonable_encoder
 
 def get_user_by_email(email: str):
     return users.find_one({"email":email.strip().lower()})
@@ -99,3 +100,16 @@ def revoke_token(jti: str, expires_at:datetime):
 # Check Weather Tokens has been Revoked
 def is_token_revoked(jti: str):
     return revoked_tokens.find_one({"jti":jti}) is not None
+
+# Resgiter as a Donor
+def create_donor(user_id: str, data: DonorCreate):
+    donor=jsonable_encoder(data)
+    donor["user_id"]=ObjectId(user_id)
+    donor["created_at"]=datetime.now(IST)
+
+    result=donors.insert_one(donor)
+
+    donor["id"]=str(result.inserted_id)
+    donor["user_id"]=user_id
+    donor.pop("_id", None)
+    return donor

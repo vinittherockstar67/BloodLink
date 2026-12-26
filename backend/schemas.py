@@ -77,7 +77,7 @@ class DonorCreate(BaseModel):
     @validator("date_of_birth")
     def validate_dob(cls, value):
         if value >= date.today():
-            raise valueError("Invalid date of birth")
+            raise ValueError("Invalid date of birth")
         return value
     @root_validator(skip_on_failure=True)
     def validate_donor(cls, values):
@@ -92,11 +92,16 @@ class DonorCreate(BaseModel):
             raise ValueError("Invalid District from the Selcted State")
         
         if donation_date:
-            if donation_data>date.today():
+            if donation_date>date.today():
                 raise ValueError("Donation Date Cannot be in Future")
             if donation_date <=values["date_of_birth"]:
                 raise ValueError("Invalid Donation Date")
         return values
+
+class DonorResponse(DonorCreate):
+    id: str
+    user_id:str
+    created_at:datetime
 
 class Config:
     anystr_strip_whitespace=True
