@@ -4,7 +4,7 @@ import os
 from dotenv import load_dotenv
 from pymongo.errors import DuplicateKeyError
 from schemas import UserCreate, UserResponse, UserLogin, Token, UserUpdate, ChangePassword, DonorCreate, DonorResponse, DonorAvailability, DonorUpdate, DonorRegistartion, calculate_age, DonorSearchResponse
-from crud import create_user, authenticate_user, get_user_by_id, update_profile, change_password, revoke_token, is_token_revoked, create_donor, get_donor_by_user_id, update_donor_availability, update_donor_profile, search_donors
+from crud import create_user, authenticate_user, get_user_by_id, update_profile, change_password, revoke_token, is_token_revoked, create_donor, get_donor_by_user_id, update_donor_availability, update_donor_profile, search_donors, delete_donor
 from auth import create_access_token, verify_access_token
 from datetime import datetime, timezone, date
 from locations import locations
@@ -213,3 +213,13 @@ def find_donors(
         page,
         limit
     )
+
+# Donor De-Registration
+@app.delete("/donors/me")
+def remove_donor(user=Depends(get_current_user)):
+    deleted=delete_donor(user["id"])
+
+    if not deleted:
+        raise HTTPException(404, "Donor Profile not Found")
+    
+    return {"Message":"Donor Registration Removed Successfully."}

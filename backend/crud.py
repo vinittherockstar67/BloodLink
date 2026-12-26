@@ -210,3 +210,11 @@ def search_donors(blood_group, state, district, page, limit):
             break
 
     return results
+
+# Remove Donor Registartion
+
+def delete_donor(user_id: str):
+    result=donors.delete_one({
+        "user_id":ObjectId(user_id)
+    })
+    return result.deleted_count == 1
