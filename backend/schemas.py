@@ -215,3 +215,27 @@ class BloodRequestSummary(BaseModel):
     required_date: date
     urgency: Urgency
     status: RequestStatus
+
+class BloodRequestUpdate (BaseModel):
+    patient_name: str | None=Field(None, min_length=2, max_length=100)
+    blood_group:BloodGroup | None = None
+    units_required:int | None = Field(None, gt=0)
+    hospital_name: str | None = Field(None, min_length=3, max_length=150)
+    phone: str | None = Field(None, regex=r"^[6-9][0-9]{9}$")
+    state: str | None = None
+    district: str | None = None
+    required_date: date | None = None
+    urgency:Urgency | None = None
+
+    @root_validator(pre=True)
+    def validate_update(cls, values):
+        if not values:
+            raise ValueError("Profile atleast One Field to update")
+        
+        if None in values.values():
+            raise ValueError("Fields cannot be null")
+        return values
+    
+    class Config:
+        anystr_strip_whitespace=True
+        extra="forbid"

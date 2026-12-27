@@ -3,13 +3,13 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 import os
 from dotenv import load_dotenv
 from pymongo.errors import DuplicateKeyError
-from schemas import UserCreate, UserResponse, UserLogin, Token, UserUpdate, ChangePassword, DonorCreate, DonorResponse, DonorAvailability, DonorUpdate, DonorRegistartion, calculate_age, DonorSearchResponse, BloodRequestCreate, BloodRequestResponse, BloodRequestSummary
-from crud import create_user, authenticate_user, get_user_by_id, update_profile, change_password, revoke_token, is_token_revoked, create_donor, get_donor_by_user_id, update_donor_availability, update_donor_profile, search_donors, delete_donor, create_blood_request, get_active_requests, get_my_requests, get_request_by_id
+from schemas import UserCreate, UserResponse, UserLogin, Token, UserUpdate, ChangePassword, DonorCreate, DonorResponse, DonorAvailability, DonorUpdate, DonorRegistartion, calculate_age, DonorSearchResponse, BloodRequestCreate, BloodRequestResponse, BloodRequestSummary, BloodRequestUpdate
+from crud import create_user, authenticate_user, get_user_by_id, update_profile, change_password, revoke_token, is_token_revoked, create_donor, get_donor_by_user_id, update_donor_availability, update_donor_profile, search_donors, delete_donor, create_blood_request, get_active_requests, get_my_requests, get_request_by_id, update_blood_request
 from auth import create_access_token, verify_access_token
 from datetime import datetime, timezone, date
 from locations import locations
 from pydantic import ValidationError
-from enums import BloodGroup
+from enums import BloodGroup, RequestStatus
 
 # Initaial Point of FastAPI app
 app=FastAPI(
@@ -255,3 +255,28 @@ def view_blood_request(request_id:str, user=Depends(get_current_user)):
     if not request:
         raise HTTPException(404, "Blood Request not Found")
     return request
+
+# Update blood Request
+@app.patch("/blood-requests/{request_id}", response_model=BloodRequestResponse)
+def edit_blood_request(request_id: str, data: BloodRequestUpdate, user=Depends(get_current_user)):
+    request=get_request_by_id(request_id,user["id"])
+    if not request:
+        raise HTTPException(404, "Blood Request not Found")
+    if request["status"]!=RequestStatus.ACTIVE.value:
+        raise HTTPException(400, "Only active requests can be updated.")
+    changes=data.dict(exclude_unset=True)
+    details={
+        field:request[field]
+        for field in BloodRequestCreate.__fields__
+    }
+    details.update(changes)
+
+    try:
+        BloodRequestCreate(**details)
+    except ValidationError as error:
+        raise HTTPException(422, detail=error.errors())
+    
+    updated_request=update_blood_request(request_id, user["id"], changes)
+    if not updated_request:
+        raise HTTPException(409, "Request is no longer Avaliable for editing")
+    return updated_request

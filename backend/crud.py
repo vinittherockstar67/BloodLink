@@ -273,3 +273,22 @@ def get_request_by_id(request_id: str, user_id: str):
     if not request:
         return None
     return format_blood_request(request)
+
+# Update Blood Request
+def update_blood_request(request_id: str, user_id: str, changes: dict):
+    if not ObjectId.is_valid(request_id):
+        return None
+    request=blood_requests.find_one_and_update(
+        {
+            "_id":ObjectId(request_id),
+            "user_id":ObjectId(user_id),
+            "status":RequestStatus.ACTIVE.value
+        },
+        {
+            "$set": jsonable_encoder(changes)
+        },
+        return_document=ReturnDocument.AFTER
+    )
+    if not request:
+        return None
+    return format_blood_request(request)
