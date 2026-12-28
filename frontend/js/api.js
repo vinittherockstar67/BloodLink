@@ -6,7 +6,7 @@ async function apiRequest(endpoint, method="GET", data = null) {
     const headers = {};
     const token = sessionStorage.getItem("access_token");
     if (token) {
-        headers["Authorization"] = 'Bearer $ {token}';
+        headers["Authorization"] = "Bearer " + token;
     }
     const options = {
         method: method,
