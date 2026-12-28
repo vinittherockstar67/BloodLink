@@ -323,3 +323,32 @@ header {
 #requestContainer {
     margin-top: 30px;
 }
+
+/* Footer */
+footer {
+    background-color: var(--secondary);
+    color: var(--white);
+    padding: 40px 0;
+}
+
+footer h3 {
+    color: var(--white);
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: var(--border);
+    font-size: 14px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
