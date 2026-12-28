@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Blood Link | Donate Blood, Save Lives</title>
+
+        <link rel="icon" href="assets/logos/favicon.svg">
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/responsive.css">
+    </head>
+
+    <body>
+        <!-- Navigation Bar -->
+
+        <header>
+            <nav class="container navbar">
+                <a href="index.html" class="logo">
+                    <img src="assets/logos/blood-drop-logo.svg" alt="Blood Link" width="40">
+                    <span>Blood<span class="text-primary">Link</span></span> 
+                </a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">&#9776;</button>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="donors.html">Find Donors</a></li>
+                    <li><a href="#requests">Blood Requests</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="signup.html" class="btn btn-primary">Sign Up</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+
+        <section class="hero" id="home">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <h1>Every Drop Counts.<span class="text-primary">Every Life Matters.</span></h1>
+                    <p>Blood Link connects Blood Donors with people who need Blood. Register as a Donor or find Available Donors near You.</p>
+
+                    <div class="hero-buttons">
+                        <a href="signup.html" class="btn btn-primary">Become a Donor</a>
+                        <a href="donors.html" class="btn btn-outline">Find Donors</a>
+                    </div>
+                </div>
+
+                <div class="hero-image">
+                    <img src="assets/images/blood-donation.svg" alt="Blood Donation" width="480">
+                </div>
+            </div>
+        </section>
+
+        <!-- Blood Groups -->
+
+        <section class="section" id="blood-groups">
+        <div class="conatiner text-center">
+            <h2>Blood <span class="text-primary">Groups</span></h2>
+            <p>Choose a Blood Group to find Donors.</p>
+            <div class="blood-groups">
+                <a href="donors.html?blood_group=A%2B">A+</a>
+                <a href="donors.html?blood_group=A-">A-</a>
+                <a href="donors.html?blood_group=B%2B">B+</a>
+                <a href="donors.html?blood_group=B-">B-</a>
+                <a href="donors.html?blood_group=AB%2B">AB+</a>
+                <a href="donors.html?blood_group=AB-">AB-</a>
+                <a href="donors.html?blood_group=O%2B">O+</a>
+                <a href="donors.html?blood_group=O-">O-</a>
+
+            </div>
+        </div>
+        </section>
+
+        <!-- Blood Requests -->
+
+        <!-- Footer -->
+
+    
+    <script>
+        const menu = document.getElementById("menuToggle");
+        const links = document.getElementById("navLinks");
+        menu.setAttribute("aria-expanded", "false");
+        menu.addEventListener("click", function()
+        {
+            const open = links.classList.toggle("active");
+            menu.setAttribute("aria-expanded", open)
+        });
+    </script>
+    </body>
+</html>
