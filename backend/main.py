@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException, Depends, Query
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 import os
 from dotenv import load_dotenv
@@ -18,6 +19,18 @@ app=FastAPI(
     version=os.getenv("APP_VERSION", "1.0.0")
 )
 
+origins=[
+    origin.strip()
+    for origin in os.getenv("FRONTEND_ORIGINS","").split(",")
+    if origin.strip()
+]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=False,
+    allow_methods=["GET","POST","PATCH","DELETE"],
+    allow_headers=["Authorization","Content-Type"]
+)
 security=HTTPBearer(auto_error=False)
 
 # Root Endpoint
