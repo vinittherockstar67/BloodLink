@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sign Up | Blood Link</title>
+        <link rel="icon" href="assets/logos/favicon.svg">
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/responsive.css">
+    </head>
+
+    <body>
+        <main class="auth-container">
+            <div class="card auth-card">
+                <a href="index.html" class="logo"> 
+                    <img src="assets/logos/blood-drop-logo.svg", alt="", width="40">
+                    <span>Blood<span class="text-primary">Link</span></span>
+                </a>
+                <h2> Create Account</h2>
+                <p>Join Blood link and Save Lives.</p>
+
+                <form id="signupForm" method="post">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" class="form-control" autocomplete="name" minlength="2" maxlength="50" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" autocomplete="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="form-control" autocomplete="new-password" minlength="15" required><small>Minimum 15 Characters, Maximum 72 Bytes</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" class="form-control" autocomplete="new-password" required>
+                    </div>
+
+                    <p id="message" role="status"></p>
+                    <button type="submit" class="btn btn-primary">Create Account</button>
+                </form>
+                <p class="auth-link">Already Have an Account? <a href="login.html" class="text-primary">Login Page</a></p>
+
+            </div>
+        </main>
+
+        <script src="js/api.js"></script>
+        <script src="js/signup.js"></script>
+    </body>
+    </html>

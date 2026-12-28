@@ -352,3 +352,53 @@ footer p {
 .footer-links a:hover {
     text-decoration: underline;
 }
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    background-color: var(--primary-light);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 450px;
+}
+
+.auth-card .logo {
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.auth-card h2,
+.auth-card > p {
+    text-align: center;
+}
+
+.auth-card form {
+    margin-top: 25px;
+}
+
+.auth-card .btn {
+    width: 100%;
+}
+
+.auth-link {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.auth-link a {
+    font-weight: 600;
+}
+
+.auth-card small {
+    color: var(--text-light);
+}
+
+#message {
+    margin-bottom: 15px;
+    text-align: center;
+}
