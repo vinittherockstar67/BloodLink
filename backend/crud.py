@@ -244,9 +244,17 @@ def format_blood_request(request):
     return request
 
 # get active blood Requests
-def get_active_requests(page:int, limit:int):
+def get_active_requests(page:int, limit:int, blood_group=None, state=None, district=None, urgency=None):
     today=datetime.now(IST).date().isoformat()
     query={"status":RequestStatus.ACTIVE.value,"required_date":{"$gte":today}}
+    if blood_group:
+        query["blood_group"]= blood_group.value
+    if state:
+        query["state"]=state
+    if district:
+        query["district"]=district
+    if urgency:
+        query["urgency"]=urgency.value
     requests=blood_requests.find(query,  {"patient_name":0, "phone":0, "user_id":0})
     requests=requests.sort("_id",-1)
     requests=requests.skip((page-1)*limit).limit(limit)

@@ -9,7 +9,7 @@ from auth import create_access_token, verify_access_token
 from datetime import datetime, timezone, date
 from locations import locations
 from pydantic import ValidationError
-from enums import BloodGroup, RequestStatus
+from enums import BloodGroup, RequestStatus, BloodGroup, Urgency
 
 # Initaial Point of FastAPI app
 app=FastAPI(
@@ -231,12 +231,21 @@ def request_blood(data: BloodRequestCreate, user=Depends(get_current_user)):
 
 # Get active Blood Requests
 @app.get("/blood-requests",response_model=list[BloodRequestSummary])
-def list_blood_requests(
-    page:int=Query(1,ge=1),
-    limit:int=Query(10, ge=1, le=50),
-    user=Depends(get_current_user)):
+def list_blood_requests(blood_group:BloodGroup | None = None,
+state: str | None = None,
+district: str | None = None,
+urgency: Urgency | None = None,
+page: int=Query(1, ge=1),
+limit: int = Query(10, ge=1, le=50),
+user=Depends(get_current_user)):
 
-    return get_active_requests(page, limit)
+    if state and state not in locations:
+        raise HTTPException(400, "Invalid State")
+    if district and not state:
+        raise HTTPException(400, "Please Select a State")
+    if district and district not in locations[state]:
+        raise HTTPException(400, "Invalid District for Selected State")
+    return get_active_requests(page, limit, blood_group, state, district, urgency)
 
 # get User Blood Requests
 @app.get("/blood-requests/me", response_model=list[BloodRequestResponse])
