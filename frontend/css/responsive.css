@@ -1,0 +1,58 @@
+/* Tablets */
+ @media(max-width:992px) {
+    h1 {
+        font-size: 44px;
+    }
+    h2 {
+        font-size: 32px;
+    }
+    .section {
+        padding: 60px 0;
+    }
+ }
+
+ /* Mobile Devices */
+
+ @media(max-width: 768px) {
+    h1 {
+        font-size: 36px;
+    }
+    h2 {
+        font-size: 28px;
+    }
+    h3 {
+        font-size: 20px;
+    }
+    .section {
+        padding: 48px 0;
+    }
+
+    .btn {
+        padding: 12px 20px;
+        font-size: 15px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+ }
+
+ /* Small Mobile Devices */
+
+ @media(max-width: 480px) {
+    h1 {
+        font-size: 30px;
+    }
+    h2 {
+        font-size: 24px;
+    }
+ }
+
+ @media(prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .btn {
+        transition: none;
+    }
+ }
