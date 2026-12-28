@@ -20,10 +20,7 @@ form.addEventListener("submit", async function (event) {
             throw new Error("Access Token Missing")
         }
         sessionStorage.setItem("access_token",result.access_token);
-        const profile = await apiRequest("/users/me");
-        message.className="success-message";
-        message.textContent="Welcome, "+profile.full_name;
-        form.reset();
+        window.location.replace("dashboard.html");
     }
     catch (error) {
         sessionStorage.removeItem("access_token");

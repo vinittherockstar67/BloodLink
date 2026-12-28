@@ -402,3 +402,43 @@ footer p {
     margin-bottom: 15px;
     text-align: center;
 }
+
+/* User Dashboard */
+.dashboard {
+    padding: 60px;
+}
+.welcome {
+    background-color: var(--primary-light);
+    padding: 30px;
+    border-radius: var(--radius);
+    margin-bottom: 30px;
+    overflow-wrap: anywhere;
+}
+
+.welcome span {
+    color: var(--primary);
+}
+
+.welcome p {
+    margin-top: 8px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.dashboard-grid .card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.dashboard-grid p {
+    margin: 12px 0 20px;
+}
+
+.dashboard-grid .btn {
+    margin-top: auto;
+}

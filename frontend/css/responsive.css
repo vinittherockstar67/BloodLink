@@ -117,3 +117,20 @@
         grid-template-columns: repeat(2, 1fr);
     }
  }
+
+ /* Responsive Dashboard */
+ @media(max-width: 768px) {
+    .dashboard {
+        padding: 30px 0;
+    }
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    .welcome {
+        padding: 20px;
+    }
+    .dashboard-grid .btn {
+        width: 100%;
+    }
+ }

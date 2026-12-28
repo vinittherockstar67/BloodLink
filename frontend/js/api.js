@@ -23,13 +23,12 @@ async function apiRequest(endpoint, method="GET", data = null) {
         return null;
     }
     const result = await response.json();
-    if (!response.ok){
+    if(!response.ok) {
         const detail = result.detail;
-
-        if(Array.isArray(detail)){
-            throw new Error(detail.map(error => error.msg).join(","));
-        }
-        throw new Error(detail || "Request Failed");
+        const message = Array.isArray(detail)? detail.map(error => error.msg).join(","):detail || "Request Failed"
+        const error = new Error(message);
+        error.status = response.status;
+        throw error;
     }
     return result;
 }
