@@ -313,3 +313,14 @@ def fulfill_blood_request(request_id: str, user_id: str):
     if not request:
         return None
     return format_blood_request(request)
+
+# Delete Blood Request
+def delete_blood_request(request_id: str, user_id: str):
+    if not ObjectId.is_valid(request_id):
+        return False
+    result=blood_requests.delete_one({
+        "_id": ObjectId(request_id),
+        "user_id": ObjectId(user_id),
+        "status": RequestStatus.ACTIVE.value
+    })
+    return result.deleted_count == 1

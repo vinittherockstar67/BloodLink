@@ -4,7 +4,7 @@ import os
 from dotenv import load_dotenv
 from pymongo.errors import DuplicateKeyError
 from schemas import UserCreate, UserResponse, UserLogin, Token, UserUpdate, ChangePassword, DonorCreate, DonorResponse, DonorAvailability, DonorUpdate, DonorRegistartion, calculate_age, DonorSearchResponse, BloodRequestCreate, BloodRequestResponse, BloodRequestSummary, BloodRequestUpdate
-from crud import create_user, authenticate_user, get_user_by_id, update_profile, change_password, revoke_token, is_token_revoked, create_donor, get_donor_by_user_id, update_donor_availability, update_donor_profile, search_donors, delete_donor, create_blood_request, get_active_requests, get_my_requests, get_request_by_id, update_blood_request, fulfill_blood_request
+from crud import create_user, authenticate_user, get_user_by_id, update_profile, change_password, revoke_token, is_token_revoked, create_donor, get_donor_by_user_id, update_donor_availability, update_donor_profile, search_donors, delete_donor, create_blood_request, get_active_requests, get_my_requests, get_request_by_id, update_blood_request, fulfill_blood_request, delete_blood_request
 from auth import create_access_token, verify_access_token
 from datetime import datetime, timezone, date
 from locations import locations
@@ -293,3 +293,18 @@ def fulfill_request(request_id: str, user=Depends(get_current_user)):
     if not updated_request:
         raise HTTPException(409, "Request status has Changed")
     return updated_request
+
+# Delete Blood Request
+@app.delete("/blood-requests/{request_id}")
+def remove_blood_request(request_id: str, user=Depends(get_current_user)):
+    request=get_request_by_id(request_id, user["id"])
+    if not request:
+        raise HTTPException(404, "Blood Request not Found")
+    if request["status"]!=RequestStatus.ACTIVE.value:
+        raise HTTPException(400, "Only active requests can be deleted")
+    
+    deleted=delete_blood_request(request_id, user["id"])
+    
+    if not deleted:
+        raise HTTPException(409, "Unable to delete Blood Request")
+    return {"Message": "Blood Request Deleted Successfully."}
