@@ -274,7 +274,7 @@ header {
     display: block;
 }
 
-.hero-text {
+.hero-text p {
     font-size: 18px;
     margin: 20px 0 30px;
 }
@@ -310,6 +310,16 @@ header {
     color: var(--white);
 }
 
-.hero-buttons {
-    margin-top: 25px;
+/* Blood Requests */
+
+#requests {
+    background-color: var(--white);
+}
+
+#requests p {
+    margin-top: 10px;
+}
+
+#requestContainer {
+    margin-top: 30px;
 }
