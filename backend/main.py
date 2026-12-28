@@ -4,7 +4,7 @@ import os
 from dotenv import load_dotenv
 from pymongo.errors import DuplicateKeyError
 from schemas import UserCreate, UserResponse, UserLogin, Token, UserUpdate, ChangePassword, DonorCreate, DonorResponse, DonorAvailability, DonorUpdate, DonorRegistartion, calculate_age, DonorSearchResponse, BloodRequestCreate, BloodRequestResponse, BloodRequestSummary, BloodRequestUpdate
-from crud import create_user, authenticate_user, get_user_by_id, update_profile, change_password, revoke_token, is_token_revoked, create_donor, get_donor_by_user_id, update_donor_availability, update_donor_profile, search_donors, delete_donor, create_blood_request, get_active_requests, get_my_requests, get_request_by_id, update_blood_request
+from crud import create_user, authenticate_user, get_user_by_id, update_profile, change_password, revoke_token, is_token_revoked, create_donor, get_donor_by_user_id, update_donor_availability, update_donor_profile, search_donors, delete_donor, create_blood_request, get_active_requests, get_my_requests, get_request_by_id, update_blood_request, fulfill_blood_request
 from auth import create_access_token, verify_access_token
 from datetime import datetime, timezone, date
 from locations import locations
@@ -279,4 +279,17 @@ def edit_blood_request(request_id: str, data: BloodRequestUpdate, user=Depends(g
     updated_request=update_blood_request(request_id, user["id"], changes)
     if not updated_request:
         raise HTTPException(409, "Request is no longer Avaliable for editing")
+    return updated_request
+
+@app.patch("/blood-requests/{request_id}/fulfill", response_model=BloodRequestResponse)
+def fulfill_request(request_id: str, user=Depends(get_current_user)):
+    request=get_request_by_id(request_id, user["id"])
+    if not request:
+        raise HTTPException(404, "Blood Request not Found")
+    if request["status"]!=RequestStatus.ACTIVE.value:
+        raise HTTPException(400, "Request is no Longer Active")
+    updated_request=fulfill_blood_request(request_id, user["id"])
+
+    if not updated_request:
+        raise HTTPException(409, "Request status has Changed")
     return updated_request

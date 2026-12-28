@@ -292,3 +292,24 @@ def update_blood_request(request_id: str, user_id: str, changes: dict):
     if not request:
         return None
     return format_blood_request(request)
+
+# Mark Blood Request as fulfilled
+
+def fulfill_blood_request(request_id: str, user_id: str):
+    if not ObjectId.is_valid(request_id):
+        return None
+    request=blood_requests.find_one_and_update(
+        {
+            "_id": ObjectId(request_id),
+            "user_id": ObjectId(user_id),
+            "status": RequestStatus.ACTIVE.value
+        },
+        {
+            "$set":{"status": RequestStatus.FULFILLED.value}
+        },
+        return_document=ReturnDocument.AFTER
+    )
+
+    if not request:
+        return None
+    return format_blood_request(request)
