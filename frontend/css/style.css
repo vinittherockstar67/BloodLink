@@ -531,3 +531,15 @@ footer p {
 .profile-row .status-unavailable {
     color: #bd1221;
 }
+
+/* Donor Profile Actions */
+.donor-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.donor-actions .btn {
+    width: 100%;
+}

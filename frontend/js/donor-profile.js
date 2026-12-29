@@ -8,6 +8,8 @@ const districtSelect = document.getElementById("district");
 const pageTitle = document.getElementById("pageTitle");
 const pageDescription = document.getElementById("pageDescription");
 const donorDetails = document.getElementById("donorDetails");
+const availabilityButton = document.getElementById("availabilityButton");
+
 let currentDonor = null;
 
 async function loadStates() {
@@ -79,6 +81,7 @@ function displayDonorProfile(donor) {
     availability.textContent = donor.is_available ? "Available" : "Unavailable";
     availability.className = donor.is_available ? "status-available" : "status-unavailable";
     document.getElementById("displayContact").textContent = donor.share_contact ? "Enabled" : "Disabled";
+    availabilityButton.textContent = donor.is_available ? "Mark as Unavailable" : "Mark as Available";
     message.textContent = "";
     form.hidden = true;
     donorDetails.hidden = false;
@@ -228,5 +231,53 @@ form.addEventListener("submit", async function (event) {
         message.textContent = error.message;
         button.disabled = false;
         button.textContent = "Register as a Donor";
+    }
+});
+
+availabilityButton.addEventListener("click", async function () {
+
+    if (!currentDonor || availabilityButton.disabled) {
+        return;
+    }
+
+    const newAvailability = !currentDonor.is_available;
+
+    try {
+        availabilityButton.disabled = true;
+        availabilityButton.textContent = "Updating...";
+
+        message.textContent = "";
+
+        const updatedDonor = await apiRequest(
+            "/donors/me/availability",
+            "PATCH",
+            {
+                is_available: newAvailability
+            }
+        );
+
+        displayDonorProfile(updatedDonor);
+
+        message.className = "success-message";
+        message.textContent = "Availability updated successfully.";
+
+    } catch (error) {
+
+        if (error.status === 401) {
+            sessionStorage.removeItem("access_token");
+            window.location.replace("login.html");
+            return;
+        }
+
+        message.className = "error-message";
+        message.textContent = error.message;
+
+        availabilityButton.textContent =
+            currentDonor.is_available
+                ? "Mark as Unavailable"
+                : "Mark as Available";
+
+    } finally {
+        availabilityButton.disabled = false;
     }
 });
