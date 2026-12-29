@@ -554,3 +554,16 @@ footer p {
 [hidden] {
     display: none !important;
 }
+
+/* Remove Donor Registartion */
+
+.btn-danger {
+    background-color: transparent;
+    color: #b91c1c;
+    border: 1px solid #b91c1c;
+}
+
+.btn-danger:hover {
+    background-color: #b91c1c;
+    color: #ffffff;
+}

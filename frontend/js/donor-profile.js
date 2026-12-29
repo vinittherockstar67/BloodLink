@@ -12,6 +12,7 @@ const availabilityButton = document.getElementById("availabilityButton");
 
 const editButton = document.getElementById("editButton");
 const cancelButton = document.getElementById("cancelButton");
+const removeDonorButton = document.getElementById("removeDonorButton")
 
 let isEditing = false;
 
@@ -400,4 +401,46 @@ cancelButton.addEventListener("click", function() {
     form.reset();
     cancelButton.hidden = true;
     displayDonorProfile(currentDonor);
+});
+
+removeDonorButton.addEventListener("click", async function () {
+    if(!currentDonor || removeDonorButton.disabled || editButton.disabled || availabilityButton.disabled) {
+        return;
+    }
+    const confirmed = window.confirm("Are you sure want to remove your Donor Account?\n\n" + "Your Donor details will be permanently Removed.\n" + "Your BloodLink Account will remain active.");
+
+    if(!confirmed) {
+        return;
+    }
+
+    try {
+        removeDonorButton.disabled = true;
+        editButton.disabled = true;
+        availabilityButton.disabled = true;
+        removeDonorButton.textContent = "Removing....";
+        message.textContent = "";
+        await apiRequest("/donors/me", "DELETE");
+        currentDonor = null;
+        donorDetails.hidden = true;
+        pageTitle.textContent = "Donor Registration Removed";
+        pageDescription.textContent = "";
+        message.className = "success-message";
+        message.textContent = "Your Donor Account has been removed Successfully.";
+        setTimeout(function() {
+            window.location.replace("dashboard.html");
+        }, 2000);
+    }
+    catch(error) {
+        if(error.status === 401) {
+            sessionStorage.removeItem("access_token");
+            window.location.replace("login.html");
+            return;
+        }
+        message.className = "error-message";
+        message.textContent = error.message;
+        removeDonorButton.disabled = false;
+        editButton.disabled = false;
+        availabilityButton.disabled = false;
+        removeDonorButton.textContent = "Remove Donor Account";
+    }
 });
