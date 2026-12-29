@@ -10,6 +10,11 @@ const pageDescription = document.getElementById("pageDescription");
 const donorDetails = document.getElementById("donorDetails");
 const availabilityButton = document.getElementById("availabilityButton");
 
+const editButton = document.getElementById("editButton");
+const cancelButton = document.getElementById("cancelButton");
+
+let isEditing = false;
+
 let currentDonor = null;
 
 async function loadStates() {
@@ -192,6 +197,56 @@ form.addEventListener("submit", async function (event) {
         }
     }
 
+    if (isEditing) {
+
+    const updatedData = {
+        phone: phone,
+        state: state,
+        district: district,
+        last_donation_date: lastDonationDate || null,
+        share_contact: shareContact
+    };
+
+    try {
+        button.disabled = true;
+        cancelButton.disabled = true;
+        button.textContent = "Saving...";
+
+        const updatedDonor = await apiRequest(
+            "/donors/me",
+            "PATCH",
+            updatedData
+        );
+
+        isEditing = false;
+        cancelButton.hidden = true;
+
+        displayDonorProfile(updatedDonor);
+
+        message.className = "success-message";
+        message.textContent =
+            "Donor profile updated successfully.";
+
+    } catch (error) {
+        console.error(error);
+
+        if (error.status === 401) {
+            sessionStorage.removeItem("access_token");
+            window.location.replace("login.html");
+            return;
+        }
+
+        message.className = "error-message";
+        message.textContent = error.message;
+
+    } finally {
+        button.disabled = false;
+        cancelButton.disabled = false;
+        button.textContent = "Save Changes";
+    }
+
+    return;
+    }
     const data = {
         blood_group: bloodGroup,
         gender: gender,
@@ -280,4 +335,69 @@ availabilityButton.addEventListener("click", async function () {
     } finally {
         availabilityButton.disabled = false;
     }
+});
+
+editButton.addEventListener("click", async function () {
+    if(!currentDonor || availabilityButton.disabled) {
+        return;
+    }
+
+    try {
+        editButton.disabled = true;
+        availabilityButton.disabled = true;
+        editButton.textContent = "Loading....";
+        message.textContent = "";
+        await loadStates();
+        stateSelect.value = currentDonor.state;
+        const districts = await apiRequest("/districts/" + encodeURIComponent(currentDonor.state));
+        districtSelect.replaceChildren(new Option("Select District", ""));
+        districts.forEach(district => {
+            districtSelect.add(new Option(district, district));
+        });
+
+        districtSelect.disabled = false;
+        districtSelect.value = currentDonor.district;
+        document.getElementById("bloodGroup").value = currentDonor.blood_group;
+        document.getElementById("gender").value = currentDonor.gender;
+        document.getElementById("dateOfBirth").value = currentDonor.date_of_birth;
+        document.getElementById("phone").value = currentDonor.phone;
+        document.getElementById("lastDonationDate").value = currentDonor.last_donation_date;
+        document.getElementById("shareContact").checked = currentDonor.share_contact === true;
+        document.getElementById("isAvailable").checked = currentDonor.is_available;
+
+        document.getElementById("bloodGroup").disabled = true;
+        document.getElementById("gender").disabled = true;
+        document.getElementById("dateOfBirth").disabled = true;
+        document.getElementById("isAvailable").disabled = true;
+        isEditing = true;
+        pageTitle.textContent = "Edit Donor Profile";
+        pageDescription.textContent = "Update you Donor Information";
+        button.textContent = "Save Changes";
+        button.disabled = false;
+        cancelButton.hidden = false;
+        donorDetails.hidden = true;
+        form.hidden = false;
+    }
+    catch(error) {
+        if(error.status === 401) {
+            sessionStorage.removeItem("access_token");
+            window.location.replace("login.html");
+            return;
+        }
+        message.className = "error-message";
+        message.textContent = "Unable to load Donor Details";
+    }
+    finally {
+        editButton.disabled = false;
+        availabilityButton.disabled = false;
+        editButton.textContent = "Edit Profile";
+    }
+});
+
+cancelButton.addEventListener("click", function() {
+    districtRequest++;
+    isEditing = false;
+    form.reset();
+    cancelButton.hidden = true;
+    displayDonorProfile(currentDonor);
 });
