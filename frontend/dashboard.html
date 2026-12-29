@@ -8,3 +8,66 @@
         <link rel="stylesheet" href="css/style.css">
         <link rel="stylesheet" href="css/responsive.css">
     </head>
+
+    <body>
+        <!-- navigation Bar -->
+         <header>
+            <nav class="container navbar">
+                <a href="index.html" class="logo">
+                    <img src="assets/logos/blood-drop-logo.svg" alt="" width="40">
+                    <span>Blood<span class="text-primary">Link</span></span>
+                </a>
+                <a href="index.html">Home</a>
+            </nav>
+         </header>
+
+         <!-- User Dashboard -->
+
+         <main class="container dashboard">
+            <p id="message" role="status">Loading Your Profile....</p>
+            <div id="dashboardContent" hidden>
+                <div class="welcome"><h2>Welcome, <span id="userName"></span></h2>
+                    <p id="userEmail"></p>
+                </div>
+
+                <div class="dashboard-grid">
+
+                    <!-- My Profile-->
+
+                    <div class="card">
+                        <h3>My Profile</h3>
+                        <p>View and Update your Personal Details.</p>
+                        <a href="profile.html" class="btn btn-outline">View Profile</a>                        
+                    </div>
+
+                    <!-- Donor Profile -->
+
+                    <div class="card">
+                        <h3>Donor Profile</h3>
+                    <p>Register as a Donor or manage your Availability</p>
+                    <a href="donor-profile.html" class="btn btn-outline">Manage Donor Profile</a>
+                    </div>
+
+                    <!-- Find Donors -->
+
+                    <div class="card">
+                        <h3>Find Donors</h3>
+                        <p>Search for blood donors in you area.</p>
+                        <a href="donors.html" class="btn btn-outline">Find Donors</a>
+                    </div>
+
+                    <!-- Blood Requests -->
+
+                    <div class="card">
+                        <h3>Blood Requests</h3>
+                        <p>Create and manage your Blood Requests.</p>
+                        <a href="blood-requests.html" class="btn btn-outline">View Requests</a>
+                    </div>
+                </div>
+            </div>
+         </main>
+
+         <script src="js/api.js"></script>
+         <script src="js/dashboard.js"></script>
+    </body>
+    </html>

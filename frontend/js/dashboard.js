@@ -11,8 +11,8 @@ async function loadDashboard() {
     }
     try {
         const user = await apiRequest("/users/me");
-        userName.textContent=user.full_name;
-        userEmail.textContent=userEmail;
+        userName.textContent = user.full_name;
+        userEmail.textContent = user.email;
         message.textContent="";
         dashboard.hidden=false;
     }
