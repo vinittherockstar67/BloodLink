@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Donor Profile | Blood Link</title>
+        <link rel="icon" href="assets/logos/favicon.svg">
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/responsive.css">
+    </head>
+
+    <body>
+        <main class="auth-container">
+            <div class="card auth-card">
+                <a href="index.html" class="logo">
+                    <img src="assets/logos/blood-drop-logo.svg" alt="" width="40">
+                    <span>Blood<span class="text-primary">Link</span></span>
+                </a>
+                <h2>Donor Registartion</h2>
+                <p>Register as a Blood Donor</p>
+
+                <p id="message" role="status"></p>
+                <form id="donorForm" method="post" hidden>
+                    <div class="form-group">
+                        <label for="bloodGroup">Blood Group</label>
+                        <select id="bloodGroup" class="form-control" required>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" class="form-control" required>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dateOfBirth">Date Of Birth</label>
+                        <input type="date" id="dateOfBirth" class="form-control" required>
+                        <small>You must be between 18 and 65 Years old to Register.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Mobile Number</label>
+                        <input type="tel" id="phone"
+                        class="form-control"
+                        pattern="[6-9][0-9]{9}"
+                        maxlength="10"
+                        inputmode="numeric"
+                        autocomplete="tel"
+                        required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="state">State</label>
+                        <select id="state" class="form-control" required>
+                            <option value="">Select State</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="district">District</label>
+                        <select id="district" class="form-control" required disabled>
+                            <option value="">Select District</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastDonationDate">Last Donation Date (Optional)</label>
+                        <input type="date" id="lastDonationDate" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="isAvailable"> I am available to Donate Blood </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="shareContact"> I Agree to share my full name and Mobile Number with Signed-in Users in Donor Search.</label>
+                    </div>
+
+                    
+                    <button type="submit" class="btn btn-primary" disabled>Register as Donor</button>
+                </form>
+
+                <p class="auth-link">
+                    <a href="dashboard.html" class="text-primary">Back to Dashboard</a>
+                </p>
+            </div>
+        </main>
+
+        <script src="js/api.js"></script>
+        <script src="js/donor-profile.js"></script>
+    </body>
+</html>
