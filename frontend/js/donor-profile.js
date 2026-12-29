@@ -5,6 +5,11 @@ const button = form.querySelector("button");
 const stateSelect = document.getElementById("state");
 const districtSelect = document.getElementById("district");
 
+const pageTitle = document.getElementById("pageTitle");
+const pageDescription = document.getElementById("pageDescription");
+const donorDetails = document.getElementById("donorDetails");
+let currentDonor = null;
+
 async function loadStates() {
     const states = await apiRequest("/states");
     stateSelect.replaceChildren(new Option("Select State", ""));
@@ -51,6 +56,34 @@ stateSelect.addEventListener("change", async function () {
     }
 });
 
+function formatDate(date) {
+    if(!date) {
+        return "Not Provided";
+    }
+    const [year, month, day] = date.split("-");
+    return day + "/" + month + "/" + year;
+}
+
+function displayDonorProfile(donor) {
+    currentDonor = donor;
+    pageTitle.textContent = "My Donor Profile"
+    pageDescription.textContent = "View and Manage your Donor Details"
+    document.getElementById("displayBloodGroup").textContent = donor.blood_group;
+    document.getElementById("displayGender").textContent = donor.gender;
+    document.getElementById("displayDob").textContent = formatDate(donor.date_of_birth);
+    document.getElementById("displayPhone").textContent = donor.phone;
+    document.getElementById("displayState").textContent = donor.state;
+    document.getElementById("displayDistrict").textContent = donor.district;
+    document.getElementById("displayLastDonation").textContent = formatDate(donor.last_donation_date);
+    const availability = document.getElementById("displayAvailability");
+    availability.textContent = donor.is_available ? "Available" : "Unavailable";
+    availability.className = donor.is_available ? "status-available" : "status-unavailable";
+    document.getElementById("displayContact").textContent = donor.share_contact ? "Enabled" : "Disabled";
+    message.textContent = "";
+    form.hidden = true;
+    donorDetails.hidden = false;
+}
+
 async function initializeDonorProfile() {
     const token = sessionStorage.getItem("access_token");
 
@@ -62,9 +95,8 @@ async function initializeDonorProfile() {
     message.textContent = "Loading Donor Profile....";
 
     try {
-        await apiRequest("/donors/me");
-        message.className = "success-message";
-        message.textContent = "You are Already Registred as a Donor.";
+        const donor = await apiRequest("/donors/me");
+        displayDonorProfile(donor);
     }
     catch(error) {
         if(error.status === 401) {

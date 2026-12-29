@@ -16,8 +16,8 @@
                     <img src="assets/logos/blood-drop-logo.svg" alt="" width="40">
                     <span>Blood<span class="text-primary">Link</span></span>
                 </a>
-                <h2>Donor Registartion</h2>
-                <p>Register as a Blood Donor</p>
+                <h2 id="pageTitle">Donor Registration</h2>
+                <p id="pageDescription">Register as a Blood Donor</p>
 
                 <p id="message" role="status"></p>
                 <form id="donorForm" method="post" hidden>
@@ -93,6 +93,53 @@
                     
                     <button type="submit" class="btn btn-primary" disabled>Register as Donor</button>
                 </form>
+
+                <section id="donorDetails" hidden>
+                    <div class="profile-row">
+                        <span>Blood Group</span>
+                        <strong id="displayBloodGroup"></strong>
+                    </div>
+
+                    <div class="profile-row">
+                        <span>Gender</span>
+                        <strong id="displayGender"></strong>
+                    </div>
+
+                    <div class="profile-row">
+                        <span>Date of Birth</span>
+                        <strong id="displayDob"></strong>
+                    </div>
+
+                    <div class="profile-row">
+                        <span>Mobile Number</span>
+                        <strong id="displayPhone"></strong>
+                    </div>
+
+                    <div class="profile-row">
+                        <span>State</span>
+                        <strong id="displayState"></strong>
+                    </div>
+
+                    <div class="profile-row">
+                        <span>District</span>
+                        <strong id="displayDistrict"></strong>
+                    </div>
+
+                    <div class="profile-row">
+                        <span>Last Donation</span>
+                        <strong id="displayLastDonation"></strong>
+                    </div>
+
+                    <div class="profile-row">
+                        <span>Availability</span>
+                        <strong id="displayAvailability"></strong>
+                    </div>
+
+                    <div class="profile-row">
+                        <span>Contact Sharing</span>
+                        <strong id="displayContact"></strong>
+                    </div>
+                </section>
 
                 <p class="auth-link">
                     <a href="dashboard.html" class="text-primary">Back to Dashboard</a>

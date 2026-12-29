@@ -496,3 +496,38 @@ footer p {
     background-color: #f8f9fa;
     cursor: not-allowed;
 }
+
+/* Donor Profile Details */
+
+#donorDetails {
+    margin-top: 25px;
+}
+.profile-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 15px;
+}
+.profile-row span {
+    color: #6b7280;
+}
+
+.profile-row strong {
+    color: #1f2937;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+.profile-row:last-child {
+    border-bottom: none;
+}
+.profile-row .status-available {
+    color: #15803d;
+}
+.profile-row .status-unavailable {
+    color: #bd1221;
+}

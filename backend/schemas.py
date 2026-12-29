@@ -79,6 +79,7 @@ class DonorCreate(BaseModel):
     district:str
     last_donation_date: date | None = None
     is_available: bool = True
+    share_contact: bool = False
 
     @validator("date_of_birth")
     def validate_dob(cls, value):
@@ -139,6 +140,7 @@ class DonorUpdate(BaseModel):
     state: str | None = None
     district: str | None = None
     last_donation_date: date | None = None
+    share_contact: bool | None = None
 
     @root_validator(pre=True)
     def validate_update(cls, values):
