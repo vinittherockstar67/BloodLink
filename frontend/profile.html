@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>My Profile | Blood Link</title>
+        <link rel="icon" href="assets/logos/favicon.svg">
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/responsive.css">
+    </head>
+
+    <body>
+        <main class="auth-container">
+            <div class="card auth-card">
+                <a href="index.html" class="logo">
+                    <img src="assets/logos/blood-drop-logo.svg" alt="" width="40">
+                    <span>Blood<span class="text-primary">Link</span></span>
+                </a>
+
+                <h2> My Profile </h2>
+                <p>View and Update Your Personal Details</p>
+
+                <form id="profileForm" hidden>
+                    
+                    <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName"
+                           class="form-control"
+                           minlength="2" maxlength="50" required>
+                    </div>
+
+                    <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email"
+                           class="form-control" readonly>
+                    </div>
+
+                    <div class="form-group">
+                    <label for="createdAt">Member Since</label>
+                    <input type="text" id="createdAt" class="form-control" readonly>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </form>
+
+                <p id="message" role="status">Loading Profile.....</p>
+                <p class="auth-link">
+                    <a href="dashboard.html" class="text-primary">Back to Dashboard</a>
+                </p>
+            </div>
+        </main>
+
+        <script src="js/api.js"></script>
+        <script src="js/profile.js"></script>
+    </body>
+</html>
