@@ -28,3 +28,23 @@ async function loadDashboard() {
 }
 
 loadDashboard();
+
+const logoutButton = document.getElementById("logoutButton");
+logoutButton.addEventListener("click", async function () {
+    try {
+        logoutButton.disabled = true;
+        logoutButton.textContent = "Logging out...";
+
+        await apiRequest("/logout", "POST");
+    }
+    catch(error) {
+        if(error.status !== 401) {
+            alert("Local Logout will be Continue"); // Server logout not confirm
+        }
+    }
+    finally {
+        sessionStorage.removeItem("access_token");
+        window.location.replace("login.html");
+    }
+    
+})

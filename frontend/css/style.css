@@ -453,3 +453,16 @@ footer p {
 #profileForm + #message {
     margin-top: 15px;
 }
+
+/* Dashboard Navigation */
+
+.dashboard-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.dashboard-nav .btn {
+    padding: 8px 18px;
+    font-size: 14px;
+}
