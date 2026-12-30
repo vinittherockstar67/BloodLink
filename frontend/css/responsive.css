@@ -176,3 +176,34 @@
         font-size: 14px;
     }
  }
+
+/* Blood Requests - Mobile */
+
+@media(max-width: 768px) {
+    
+    .blood-requests {
+        padding-top: 30px;
+        padding-bottom: 40px;
+    }
+    
+    .request-card {
+        padding: 20px;
+    }
+    
+    .request-card h2 {
+        font-size: 21px;
+    }
+    
+    .request-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .request-actions {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .request-actions .btn {
+        width: 100%;
+    }
+}
