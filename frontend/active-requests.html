@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Active Blood Requests | Blood Link</title>
+        <link rel="icon" href="assets/logos/favicon.svg">
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/responsive.css">
+    </head>
+
+    <body>
+        <!-- navigation Bar -->
+         <header>
+            <nav class="container navbar">
+                <a href="index.html" class="logo">
+                    <img src="assets/logos/blood-drop-logo.svg" alt="" width="40">
+                    <span>Blood<span class="text-primary">Link</span></span>
+                </a>
+                <a href="dashboard.html">Dashbaord</a>
+            </nav>
+        </header>
+
+        <main class="container blood-requests">
+
+            <section class="search-heading">
+                <h1>Active Blood Requests</h1>
+                <p>Find Blood Requests in your Area.</p>
+            </section>
+
+            <section class="card request-card">
+                <form id="activeRequestForm">
+                    <div class="request-grid">
+                        <div class="form-group">
+                            <label for="bloodGroup">Blood Group</label>
+                            <select id="bloodGroup" class="form-control">
+                                <option value="">All Blood Groups</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="urgency">Urgency</label>
+                            <select id="urgency" class="form-control">
+                                <option value="">All Urgencies</option>
+                                <option value="Normal">Normal</option>
+                                <option value="Urgent">Urgent</option>
+                                <option value="Critical">Critical</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="state">State</label>
+
+                            <select id="state" class="form-control">
+                                <option value="">All States</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="district">District</label>
+                            <select id="district" class="form-control" disabled>
+                                <option value="">All Districts</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="request-actions">
+                        <button type="submit" id="searchButton" class="btn btn-primary">Search Requests</button>
+                        <button type="reset" class="btn btn-outline">Reset Filters</button>
+                    </div>
+                    <p id="filterMessage" role="status"></p>
+                </form>
+            </section>
+
+            <section class="my-requests">
+                <h2>Available Blood Requests</h2>
+                <p id="requestListMessage" role="status"></p>
+                <div id="requestList" class="request-list"></div>
+                <div class="pagination" id="requestPagination" hidden>
+                    <button type="button" id="previousPage" class="btn btn-outline">Previous</button>
+                    <span id="pageNumber">Page 1</span>
+                    <button type="button" id="nextPage" class="btn btn-outline">Next</button>
+                </div>
+            </section>
+        </main>
+
+        <script src="js/api.js"></script>
+        <script src="js/active-requests.js"></script>
+    </body>
+</html>
