@@ -207,3 +207,15 @@
         width: 100%;
     }
 }
+
+@media(max-width: 768px) {
+    .request-list {
+        grid-template-columns: 1fr;
+    }
+    .request-item {
+        padding: 18px;
+    }
+    .my-requests h2 {
+        font-size: 22px;
+    }
+}

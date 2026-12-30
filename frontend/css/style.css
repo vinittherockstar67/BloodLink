@@ -762,3 +762,155 @@ footer p {
 .request-card #message {
     margin-top: 20px;
 }
+
+/* My Blood Requests */
+
+.my-requests {
+    margin-top: 32px;
+    margin-bottom: 40px;
+}
+
+.my-requests h2 {
+    margin-bottom: 20px;
+}
+
+.request-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.request-item {
+    padding: 24px;
+    overflow-wrap: anywhere;
+}
+
+.request-item h3 {
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+
+.request-item p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+    color: #555;
+}
+
+.request-item strong {
+    color: #222;
+}
+
+#requestListMessage {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+/* Blood Request Badges */
+
+.request-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-left: 6px;
+}
+
+.badge-normal {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+.badge-urgent {
+    background-color: #ffedd5;
+    color: #9a3412;
+}
+
+.badge-critical {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.badge-active {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.badge-fulfilled {
+    background-color: #f3e8ff;
+    color: #6b21a8;
+}
+
+.badge-cancelled {
+    background-color: #e5e7eb;
+    color: #374151;
+}
+
+.request-item .btn {
+    margin-top: 14px;
+}
+
+.request-item .btn-outline {
+    width: 100%;
+}
+
+.request-item .btn-danger {
+    width: 100%;
+    background-color: #b91c1c;
+    color: white;
+    border: 1px solid #b91c1c;
+}
+
+.request-item .btn-danger:hover {
+    background-color: #991b1b;
+}
+
+.request-item .btn-danger:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#requestFormTitle {
+    scroll-margin-top: 30px;
+}
+
+/* Fulfill Blood Request Button */
+
+.btn-fulfill {
+    width: 100%;
+    background-color: #15803d;
+    color: #ffffff;
+    border: 1px solid #15803d;
+}
+
+.btn-fulfill:hover {
+    background-color: #166534;
+    border-color: #166534;
+}
+
+.btn-fulfill:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#requestPagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 28px;
+}
+
+#requestPageNumber {
+    font-weight: 600;
+}
+
+#requestPagination .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#requestPagination[hidden] {
+    display: none;
+}

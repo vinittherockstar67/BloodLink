@@ -27,7 +27,7 @@
                 <p>Create and Manage your Blood Requests</p>
             </div>
             <section class="card request-card">
-                <h2>Create Blood Request</h2>
+                <h2 id="requestFormTitle">Create Blood Request</h2>
                 <form id="requestForm" method="post">
                     <div class="request-grid">
                         <div class="form-group">
@@ -98,9 +98,20 @@
                     <p id="message" role="status"></p>
                     <div class="request-actions">
                         <button type="submit" id="requestButton" class="btn btn-primary" disabled>Create Request</button>
-                        <button type="reset" class="btn btn-outline">Reset</button>
+                        <button type="reset" id="resetButton" class="btn btn-outline">Reset</button>
                     </div>
                 </form>
+            </section>
+
+            <section class="my-requests">
+                <h2>My Blood Requests</h2>
+                <p id="requestListMessage" role="status"></p>
+                <div id="requestList" class="request-list"></div>
+                <div class="pagination" id="requestPagination" hidden>
+                    <button type="button" id="previousRequestPage" class="btn btn-outline">Previous</button>
+                    <span id="requestPageNumber" aria-live="polite"> Page 1 </span>
+                    <button type="button" id="nextRequestPage" class="btn btn-outline"> Next </button>
+                </div>
             </section>
         </main>
 
