@@ -158,7 +158,10 @@ def update_donor_profile(user_id: str, changes:dict):
 
 # Search available donors
 def search_donors(blood_group, state, district, page, limit):
-    query = {"is_available": True}
+    query = {
+        "is_available": True,
+        "share_contact": True
+        }
 
     if blood_group:
         query["blood_group"] = blood_group
