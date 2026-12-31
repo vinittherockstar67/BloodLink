@@ -36,22 +36,22 @@ Finding a blood donor during an emergency can be difficult. I built Blood Link t
 ### Dashboard:
 I kept the main features together on the dashboard so users can manage their profiles, find donors and create blood requests from one place.
 
-![alt text](frontend/assets/Screenshots/Dashboard.png)
+![alt text](<frontend/assets/Screenshots/Dashboard 1.png>)
 
 ### Find Blood Donors:
 Users can search by blood group and narrow down the results by selecting a state and district.
 
-![alt text](<frontend/assets/Screenshots/Find Donors.png>)
+![alt text](<frontend/assets/Screenshots/Find Donors 1.png>)
 
 ### Create Blood Request:
 Users can enter the patient details, hospital, blood group, required units, location, date and urgency.
 
-![alt text](<frontend/assets/Screenshots/Blood Requests.png>)
+![alt text](<frontend/assets/Screenshots/Blood Requests 1.png>)
 
 ### Active Blood Requests:
 Donors can browse active requests and filter them by blood group, urgency and location. Patient names and contact numbers are excluded from these results.
 
-![alt text](<frontend/assets/Screenshots/Active Blood Requests.png>)
+![alt text](<frontend/assets/Screenshots/Active Blood Requests 1.png>)
 
 ## Technologies Used and Purpose
 
