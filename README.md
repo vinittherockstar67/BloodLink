@@ -3,6 +3,12 @@
 
 Finding a blood donor during an emergency can be difficult. I built Blood Link to help people to find available donors in their area and give donors a way to find people who need blood.
 
+# Testing Credentials:
+1. Username: developer@example.com
+    Password: Developer@1234$
+2.  Username: goppa1@example.com
+    Password: Developer@1234$
+         
 ## Features
 
 ### As a user:
@@ -136,3 +142,12 @@ Donors need to visit the active requests page to check for new requests. I haven
 
 ### Contacting donors:
 The Call Donor button opens the device's dialer. The application doesn't track whether the call was answered or a donation was completed.
+
+# Credits
+- Logo Link: pngmart.com/image/488965 
+- Landing page Image: https://cdn.vectorstock.com/i/500p/85/76/blood-donation-lifesaving-and-hospital-assistance-vector-40078576.jpg.
+
+# AI Assistance
+- Used AI to convert State and District web search data into Json format file.
+- Used AI for testing and debugging.
+- I learned how to deploy this project on Vercel with the help of ChatGPT.
